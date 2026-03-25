@@ -70,6 +70,24 @@ function initializeMenus() {
           checked: readerTheme === "solarized-dark",
           contexts: ["action"],
         });
+
+        chrome.contextMenus.create({
+          id: "themeCb",
+          parentId: "themeMenu",
+          title: "Color Blind Safe",
+          type: "radio",
+          checked: readerTheme === "cb",
+          contexts: ["action"],
+        });
+
+        chrome.contextMenus.create({
+          id: "themeCbDark",
+          parentId: "themeMenu",
+          title: "Color Blind Safe Dark",
+          type: "radio",
+          checked: readerTheme === "cb-dark",
+          contexts: ["action"],
+        });
       });
     });
   });
@@ -115,7 +133,12 @@ chrome.commands.onCommand.addListener((command) => {
 });
 
 const FONT_MENU_IDS = { fontSans: "sans", fontSerif: "serif", fontDyslexic: "dyslexic" };
-const THEME_MENU_IDS = { themeLight: "light", themeSolarizedDark: "solarized-dark" };
+const THEME_MENU_IDS = {
+  themeLight: "light",
+  themeSolarizedDark: "solarized-dark",
+  themeCb: "cb",
+  themeCbDark: "cb-dark"
+};
 
 // Right-click context menu handler
 chrome.contextMenus.onClicked.addListener((info, tab) => {
