@@ -18,11 +18,22 @@
 
 #library-reader-container a {
   color: var(--reader-link);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.14em;
+  text-decoration-color: currentColor;
 }
 
 #library-reader-container a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 0.12em;
+}
+
+#library-reader-container a:focus-visible,
+#library-reader-container button:focus-visible,
+#exit-reader:focus-visible {
+  outline: 3px solid var(--reader-focus-ring);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--reader-focus-gap);
 }
 
 #library-reader-container img {
@@ -290,6 +301,8 @@
   --reader-highlight-text: #111;
   --reader-selection-bg: #bfdbfe;
   --reader-selection-text: #111;
+  --reader-focus-ring: #111;
+  --reader-focus-gap: #fff;
   --reader-panel-bg: #f8fafc;
   --reader-panel-text: #111;
   --reader-panel-border: #cbd5e1;
@@ -326,6 +339,8 @@
   --reader-highlight-text: #fdf6e3;
   --reader-selection-bg: #0a4c5a;
   --reader-selection-text: #fdf6e3;
+  --reader-focus-ring: #fdf6e3;
+  --reader-focus-gap: #002b36;
   --reader-panel-bg: #073642;
   --reader-panel-text: #fdf6e3;
   --reader-panel-border: #2aa198;
@@ -356,12 +371,14 @@
   --reader-strong: #000;
   --reader-accent: #e69f00;
   --reader-surface: #f3eed9;
-  --reader-border: #8aa6b8;
-  --reader-heading-rule: #c8d7df;
+  --reader-border: #627b8c;
+  --reader-heading-rule: #627b8c;
   --reader-highlight-bg: #ffd95a;
   --reader-highlight-text: #111;
   --reader-selection-bg: #bfe4f8;
   --reader-selection-text: #111;
+  --reader-focus-ring: #0b2239;
+  --reader-focus-gap: #fcfbf4;
   --reader-panel-bg: #f5f0dd;
   --reader-panel-text: #111;
   --reader-panel-border: #d55e00;
@@ -377,7 +394,7 @@
   --reader-module-back-text: #111;
   --reader-disclosure-bg: #fff4cf;
   --reader-disclosure-text: #111;
-  --reader-disclosure-border: #e69f00;
+  --reader-disclosure-border: #ad5f00;
   --reader-button-bg: #e7f2f8;
   --reader-button-text: #111;
   --reader-button-border: #0072b2;
@@ -392,12 +409,14 @@
   --reader-strong: #ffffff;
   --reader-accent: #e69f00;
   --reader-surface: #1a272e;
-  --reader-border: #4b6775;
-  --reader-heading-rule: #35515f;
+  --reader-border: #5d7c8a;
+  --reader-heading-rule: #5d7c8a;
   --reader-highlight-bg: #7a5a00;
   --reader-highlight-text: #fff8db;
   --reader-selection-bg: #0f5d84;
   --reader-selection-text: #fff;
+  --reader-focus-ring: #ffd95a;
+  --reader-focus-gap: #121a1f;
   --reader-panel-bg: #18242b;
   --reader-panel-text: #f2f0e9;
   --reader-panel-border: #e69f00;
